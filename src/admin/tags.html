@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage tags in the AstroNight admin panel.">
+  <title>Tags | AstroNight Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="../index.html"><span class="brand-icon">✦</span><span class="brand-name">Astro<span>Night</span></span></a>
+      <p class="sidebar-label">Main Menu</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="sessions.html"><span class="nav-icon">☾</span><span>Sessions</span></a>
+        <a href="activity-types.html"><span class="nav-icon">◇</span><span>Activity Types</span></a>
+        <a href="tags.html" class="active"><span class="nav-icon">#</span><span>Tags</span></a>
+        <a href="reservations.html"><span class="nav-icon">▣</span><span>Reservations</span></a>
+        <a href="visitors.html"><span class="nav-icon">☺</span><span>Visitors</span></a>
+      </nav>
+      <p class="sidebar-label" style="margin-top:1.25rem;">System</p>
+      <nav class="sidebar-nav" aria-label="System navigation">
+        <a href="#"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a href="../index.html"><span class="nav-icon">↗</span><span>View Website</span></a>
+      </nav>
+      <div class="sidebar-footer"><a class="logout" href="../index.html"><span class="nav-icon">⇥</span><span>Logout</span></a></div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="topbar-breadcrumb">Admin / <span>Tags</span></p>
+            <h1 class="topbar-title">Manage Tags</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="admin-profile"><div class="admin-avatar">AD</div><div class="admin-profile-info"><span class="name">Admin User</span><span class="role">Administrator</span></div></div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Tags</h1>
+            <p>Create and manage tags used to describe and filter observation sessions.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>All Tags</h2>
+                <p>Tags available for sessions.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Tag Name</th>
+                    <th>Associated Sessions</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="tag">Moon</span></td>
+                    <td>5</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag">Planets</span></td>
+                    <td>4</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag">Family</span></td>
+                    <td>7</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag">Kids</span></td>
+                    <td>3</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag">Photography</span></td>
+                    <td>4</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag">Telescope</span></td>
+                    <td>8</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag">Guided</span></td>
+                    <td>6</td>
+                    <td><div class="action-btns"><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Delete">✕</button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Add / Edit Tag</h2>
+                <p>Create a new tag or update an existing one.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <form action="#" method="post">
+                <div class="form-field" style="margin-bottom:1.25rem;">
+                  <label for="tag-name">Tag name <span class="req">*</span></label>
+                  <input type="text" id="tag-name" name="tag_name" placeholder="e.g. Nebula">
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Tag</button>
+                  <button type="reset" class="btn btn-secondary btn-sm">Clear</button>
+                </div>
+                <p class="form-hint" style="margin-top:1rem;">This form is a static UI placeholder. Data persistence will be added with PHP/MySQL.</p>
+              </form>
+
+              <div class="form-inline-panel">
+                <h3>Quick tips</h3>
+                <ul class="info-list">
+                  <li class="info-list-item"><span class="label">Keep tags short</span><span class="value">1-2 words</span></li>
+                  <li class="info-list-item"><span class="label">Use clear names</span><span class="value">Easy to filter</span></li>
+                  <li class="info-list-item"><span class="label">Avoid duplicates</span><span class="value">One meaning per tag</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

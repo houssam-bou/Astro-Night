@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage reservations in the AstroNight admin panel.">
+  <title>Reservations | AstroNight Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="../index.html"><span class="brand-icon">✦</span><span class="brand-name">Astro<span>Night</span></span></a>
+      <p class="sidebar-label">Main Menu</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="sessions.html"><span class="nav-icon">☾</span><span>Sessions</span></a>
+        <a href="activity-types.html"><span class="nav-icon">◇</span><span>Activity Types</span></a>
+        <a href="tags.html"><span class="nav-icon">#</span><span>Tags</span></a>
+        <a href="reservations.html" class="active"><span class="nav-icon">▣</span><span>Reservations</span></a>
+        <a href="visitors.html"><span class="nav-icon">☺</span><span>Visitors</span></a>
+      </nav>
+      <p class="sidebar-label" style="margin-top:1.25rem;">System</p>
+      <nav class="sidebar-nav" aria-label="System navigation">
+        <a href="#"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a href="../index.html"><span class="nav-icon">↗</span><span>View Website</span></a>
+      </nav>
+      <div class="sidebar-footer"><a class="logout" href="../index.html"><span class="nav-icon">⇥</span><span>Logout</span></a></div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="topbar-breadcrumb">Admin / <span>Reservations</span></p>
+            <h1 class="topbar-title">Manage Reservations</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search"><span class="search-icon">⌕</span><input type="text" placeholder="Search reservations..." aria-label="Search reservations"></div>
+          <div class="admin-profile"><div class="admin-avatar">AD</div><div class="admin-profile-info"><span class="name">Admin User</span><span class="role">Administrator</span></div></div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Reservations</h1>
+            <p>Track and manage visitor reservations for observation sessions.</p>
+          </div>
+        </div>
+
+        <section class="admin-panel">
+          <div class="panel-header">
+            <div>
+              <h2>All Reservations</h2>
+              <p>Overview of recent and upcoming bookings.</p>
+            </div>
+          </div>
+
+          <div class="admin-filters">
+            <div class="admin-filters-left">
+              <div class="admin-filter-group search">
+                <label for="res-search">Search</label>
+                <input type="text" id="res-search" placeholder="Reference or visitor name...">
+              </div>
+              <div class="admin-filter-group">
+                <label for="res-status">Status</label>
+                <select id="res-status">
+                  <option value="">All statuses</option>
+                  <option>Confirmed</option>
+                  <option>Canceled due to weather</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+              <div class="admin-filter-group">
+                <label for="res-date">Date</label>
+                <input type="date" id="res-date">
+              </div>
+            </div>
+            <div class="admin-filters-right">
+              <button type="button" class="btn btn-secondary btn-sm">Filter</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Visitor</th>
+                  <th>Session</th>
+                  <th>Places</th>
+                  <th>Total</th>
+                  <th>Reservation Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color:var(--text-main);">#RS-1042</strong></td>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">SA</div>
+                      <div class="table-user-info"><span class="name">Sara Amrani</span><span class="sub">sara@email.com</span></div>
+                    </div>
+                  </td>
+                  <td>Moon Discovery</td>
+                  <td>2</td>
+                  <td>160 MAD</td>
+                  <td>Apr 10, 2026</td>
+                  <td><span class="status-pill status-confirmed"><span class="dot"></span>Confirmed</span></td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View details">👁</button><button class="action-btn delete" type="button" title="Cancel">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-main);">#RS-1041</strong></td>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">YM</div>
+                      <div class="table-user-info"><span class="name">Yassine Mansouri</span><span class="sub">yassine@email.com</span></div>
+                    </div>
+                  </td>
+                  <td>Jupiter and Saturn Night</td>
+                  <td>4</td>
+                  <td>480 MAD</td>
+                  <td>Apr 9, 2026</td>
+                  <td><span class="status-pill status-confirmed"><span class="dot"></span>Confirmed</span></td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View details">👁</button><button class="action-btn delete" type="button" title="Cancel">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-main);">#RS-1040</strong></td>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">LE</div>
+                      <div class="table-user-info"><span class="name">Lina El Fassi</span><span class="sub">lina@email.com</span></div>
+                    </div>
+                  </td>
+                  <td>Introduction to Astrophotography</td>
+                  <td>1</td>
+                  <td>180 MAD</td>
+                  <td>Apr 8, 2026</td>
+                  <td><span class="status-pill status-canceled"><span class="dot"></span>Canceled due to weather</span></td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View details">👁</button><button class="action-btn delete" type="button" title="Cancel">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-main);">#RS-1039</strong></td>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">HB</div>
+                      <div class="table-user-info"><span class="name">Hamza Berrada</span><span class="sub">hamza@email.com</span></div>
+                    </div>
+                  </td>
+                  <td>Little Astronomers Workshop</td>
+                  <td>3</td>
+                  <td>180 MAD</td>
+                  <td>Apr 7, 2026</td>
+                  <td><span class="status-pill status-completed"><span class="dot"></span>Completed</span></td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View details">👁</button><button class="action-btn delete" type="button" title="Cancel">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-main);">#RS-1038</strong></td>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">KN</div>
+                      <div class="table-user-info"><span class="name">Khadija Nouri</span><span class="sub">khadija@email.com</span></div>
+                    </div>
+                  </td>
+                  <td>Mars &amp; The Red Sky</td>
+                  <td>2</td>
+                  <td>200 MAD</td>
+                  <td>Apr 6, 2026</td>
+                  <td><span class="status-pill status-confirmed"><span class="dot"></span>Confirmed</span></td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View details">👁</button><button class="action-btn delete" type="button" title="Cancel">✕</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <p class="showing">Showing 1 to 5 of 156 reservations</p>
+            <nav class="pagination" aria-label="Table pagination">
+              <a class="page-link disabled" href="#">&laquo;</a>
+              <a class="page-link active" href="#">1</a>
+              <a class="page-link" href="#">2</a>
+              <a class="page-link" href="#">3</a>
+              <a class="page-link" href="#">&raquo;</a>
+            </nav>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

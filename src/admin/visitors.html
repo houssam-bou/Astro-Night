@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage visitors in the AstroNight admin panel.">
+  <title>Visitors | AstroNight Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="../index.html"><span class="brand-icon">✦</span><span class="brand-name">Astro<span>Night</span></span></a>
+      <p class="sidebar-label">Main Menu</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="sessions.html"><span class="nav-icon">☾</span><span>Sessions</span></a>
+        <a href="activity-types.html"><span class="nav-icon">◇</span><span>Activity Types</span></a>
+        <a href="tags.html"><span class="nav-icon">#</span><span>Tags</span></a>
+        <a href="reservations.html"><span class="nav-icon">▣</span><span>Reservations</span></a>
+        <a href="visitors.html" class="active"><span class="nav-icon">☺</span><span>Visitors</span></a>
+      </nav>
+      <p class="sidebar-label" style="margin-top:1.25rem;">System</p>
+      <nav class="sidebar-nav" aria-label="System navigation">
+        <a href="#"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a href="../index.html"><span class="nav-icon">↗</span><span>View Website</span></a>
+      </nav>
+      <div class="sidebar-footer"><a class="logout" href="../index.html"><span class="nav-icon">⇥</span><span>Logout</span></a></div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="topbar-breadcrumb">Admin / <span>Visitors</span></p>
+            <h1 class="topbar-title">Manage Visitors</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search"><span class="search-icon">⌕</span><input type="text" placeholder="Search visitors..." aria-label="Search visitors"></div>
+          <div class="admin-profile"><div class="admin-avatar">AD</div><div class="admin-profile-info"><span class="name">Admin User</span><span class="role">Administrator</span></div></div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Visitors</h1>
+            <p>Manage registered visitors and account access. This is a static UI design for the authentication bonus.</p>
+          </div>
+          <div class="page-header-actions">
+            <a class="btn btn-primary btn-sm" href="#">+ Add Visitor</a>
+          </div>
+        </div>
+
+        <section class="admin-panel">
+          <div class="panel-header">
+            <div>
+              <h2>All Visitors</h2>
+              <p>Registered user accounts and their status.</p>
+            </div>
+          </div>
+
+          <div class="admin-filters">
+            <div class="admin-filters-left">
+              <div class="admin-filter-group search">
+                <label for="visitor-search">Search</label>
+                <input type="text" id="visitor-search" placeholder="Name or email...">
+              </div>
+              <div class="admin-filter-group">
+                <label for="visitor-status">Account status</label>
+                <select id="visitor-status">
+                  <option value="">All statuses</option>
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+              </div>
+              <div class="admin-filter-group">
+                <label for="visitor-role">Role</label>
+                <select id="visitor-role">
+                  <option value="">All roles</option>
+                  <option>Visitor</option>
+                  <option>Admin</option>
+                </select>
+              </div>
+            </div>
+            <div class="admin-filters-right">
+              <button type="button" class="btn btn-secondary btn-sm">Filter</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Visitor</th>
+                  <th>Email</th>
+                  <th>Registration Date</th>
+                  <th>Account Status</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">SA</div>
+                      <div class="table-user-info"><span class="name">Sara Amrani</span><span class="sub">Marrakech</span></div>
+                    </div>
+                  </td>
+                  <td>sara.amrani@email.com</td>
+                  <td>Mar 12, 2026</td>
+                  <td><span class="status-pill status-active"><span class="dot"></span>Active</span></td>
+                  <td>Visitor</td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View">👁</button><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Deactivate">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">YM</div>
+                      <div class="table-user-info"><span class="name">Yassine Mansouri</span><span class="sub">Casablanca</span></div>
+                    </div>
+                  </td>
+                  <td>yassine.m@email.com</td>
+                  <td>Mar 18, 2026</td>
+                  <td><span class="status-pill status-active"><span class="dot"></span>Active</span></td>
+                  <td>Visitor</td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View">👁</button><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Deactivate">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">LE</div>
+                      <div class="table-user-info"><span class="name">Lina El Fassi</span><span class="sub">Rabat</span></div>
+                    </div>
+                  </td>
+                  <td>lina.elfassi@email.com</td>
+                  <td>Mar 22, 2026</td>
+                  <td><span class="status-pill status-inactive"><span class="dot"></span>Inactive</span></td>
+                  <td>Visitor</td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View">👁</button><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn edit" type="button" title="Activate">✓</button></div></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">HB</div>
+                      <div class="table-user-info"><span class="name">Hamza Berrada</span><span class="sub">Agadir</span></div>
+                    </div>
+                  </td>
+                  <td>hamza.berrada@email.com</td>
+                  <td>Apr 1, 2026</td>
+                  <td><span class="status-pill status-active"><span class="dot"></span>Active</span></td>
+                  <td>Visitor</td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View">👁</button><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Deactivate">✕</button></div></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-user">
+                      <div class="table-avatar">AD</div>
+                      <div class="table-user-info"><span class="name">Admin User</span><span class="sub">AstroNight</span></div>
+                    </div>
+                  </td>
+                  <td>admin@astronight.ma</td>
+                  <td>Jan 5, 2026</td>
+                  <td><span class="status-pill status-active"><span class="dot"></span>Active</span></td>
+                  <td>Admin</td>
+                  <td><div class="action-btns"><button class="action-btn view" type="button" title="View">👁</button><button class="action-btn edit" type="button" title="Edit">✎</button><button class="action-btn delete" type="button" title="Deactivate">✕</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <p class="showing">Showing 1 to 5 of 342 visitors</p>
+            <nav class="pagination" aria-label="Table pagination">
+              <a class="page-link disabled" href="#">&laquo;</a>
+              <a class="page-link active" href="#">1</a>
+              <a class="page-link" href="#">2</a>
+              <a class="page-link" href="#">3</a>
+              <a class="page-link" href="#">&raquo;</a>
+            </nav>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

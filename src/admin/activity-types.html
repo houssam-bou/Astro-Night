@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage activity types in the AstroNight admin panel.">
+  <title>Activity Types | AstroNight Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="../index.html"><span class="brand-icon">✦</span><span class="brand-name">Astro<span>Night</span></span></a>
+      <p class="sidebar-label">Main Menu</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="sessions.html"><span class="nav-icon">☾</span><span>Sessions</span></a>
+        <a href="activity-types.html" class="active"><span class="nav-icon">◇</span><span>Activity Types</span></a>
+        <a href="tags.html"><span class="nav-icon">#</span><span>Tags</span></a>
+        <a href="reservations.html"><span class="nav-icon">▣</span><span>Reservations</span></a>
+        <a href="visitors.html"><span class="nav-icon">☺</span><span>Visitors</span></a>
+      </nav>
+      <p class="sidebar-label" style="margin-top:1.25rem;">System</p>
+      <nav class="sidebar-nav" aria-label="System navigation">
+        <a href="#"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a href="../index.html"><span class="nav-icon">↗</span><span>View Website</span></a>
+      </nav>
+      <div class="sidebar-footer"><a class="logout" href="../index.html"><span class="nav-icon">⇥</span><span>Logout</span></a></div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="topbar-breadcrumb">Admin / <span>Activity Types</span></p>
+            <h1 class="topbar-title">Manage Activity Types</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="admin-profile"><div class="admin-avatar">AD</div><div class="admin-profile-info"><span class="name">Admin User</span><span class="role">Administrator</span></div></div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Activity Types</h1>
+            <p>Organize sessions by category and manage the types of astronomical activities offered.</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>All Activity Types</h2>
+                <p>Types currently available in the system.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Type Name</th>
+                    <th>Description</th>
+                    <th>Sessions</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:var(--text-main);">Moon Observation</strong></td>
+                    <td>Guided sessions focused on lunar observation and features.</td>
+                    <td>6</td>
+                    <td>
+                      <div class="action-btns">
+                        <button class="action-btn edit" type="button" aria-label="Edit Moon Observation" title="Edit">✎</button>
+                        <button class="action-btn delete" type="button" aria-label="Delete Moon Observation" title="Delete">✕</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--text-main);">Planet Observation</strong></td>
+                    <td>Explore planets like Jupiter, Saturn, and Mars through telescopes.</td>
+                    <td>5</td>
+                    <td>
+                      <div class="action-btns">
+                        <button class="action-btn edit" type="button" aria-label="Edit Planet Observation" title="Edit">✎</button>
+                        <button class="action-btn delete" type="button" aria-label="Delete Planet Observation" title="Delete">✕</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--text-main);">Astrophotography</strong></td>
+                    <td>Workshops for capturing the night sky and celestial objects.</td>
+                    <td>4</td>
+                    <td>
+                      <div class="action-btns">
+                        <button class="action-btn edit" type="button" aria-label="Edit Astrophotography" title="Edit">✎</button>
+                        <button class="action-btn delete" type="button" aria-label="Delete Astrophotography" title="Delete">✕</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--text-main);">Children's Workshop</strong></td>
+                    <td>Fun, educational astronomy activities designed for young explorers.</td>
+                    <td>3</td>
+                    <td>
+                      <div class="action-btns">
+                        <button class="action-btn edit" type="button" aria-label="Edit Children's Workshop" title="Edit">✎</button>
+                        <button class="action-btn delete" type="button" aria-label="Delete Children's Workshop" title="Delete">✕</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Add / Edit Activity Type</h2>
+                <p>Create a new type or update an existing one.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <form action="#" method="post">
+                <div class="form-field" style="margin-bottom:1.25rem;">
+                  <label for="type-name">Type name <span class="req">*</span></label>
+                  <input type="text" id="type-name" name="type_name" placeholder="e.g. Meteor Shower Night">
+                </div>
+                <div class="form-field" style="margin-bottom:1.25rem;">
+                  <label for="type-description">Description</label>
+                  <textarea id="type-description" name="description" rows="4" placeholder="Short description of this activity type..."></textarea>
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Type</button>
+                  <button type="reset" class="btn btn-secondary btn-sm">Clear</button>
+                </div>
+                <p class="form-hint" style="margin-top:1rem;">This form is a static UI placeholder. Data persistence will be added with PHP/MySQL.</p>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

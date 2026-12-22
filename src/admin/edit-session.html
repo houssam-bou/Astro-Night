@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edit an observation session in the AstroNight admin panel.">
+  <title>Edit Session | AstroNight Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="../index.html"><span class="brand-icon">✦</span><span class="brand-name">Astro<span>Night</span></span></a>
+      <p class="sidebar-label">Main Menu</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="sessions.html" class="active"><span class="nav-icon">☾</span><span>Sessions</span></a>
+        <a href="activity-types.html"><span class="nav-icon">◇</span><span>Activity Types</span></a>
+        <a href="tags.html"><span class="nav-icon">#</span><span>Tags</span></a>
+        <a href="reservations.html"><span class="nav-icon">▣</span><span>Reservations</span></a>
+        <a href="visitors.html"><span class="nav-icon">☺</span><span>Visitors</span></a>
+      </nav>
+      <p class="sidebar-label" style="margin-top:1.25rem;">System</p>
+      <nav class="sidebar-nav" aria-label="System navigation">
+        <a href="#"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a href="../index.html"><span class="nav-icon">↗</span><span>View Website</span></a>
+      </nav>
+      <div class="sidebar-footer"><a class="logout" href="../index.html"><span class="nav-icon">⇥</span><span>Logout</span></a></div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="topbar-breadcrumb">Admin / <a href="sessions.html" style="color:inherit;">Sessions</a> / <span>Edit Session</span></p>
+            <h1 class="topbar-title">Edit Session</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="admin-profile"><div class="admin-avatar">AD</div><div class="admin-profile-info"><span class="name">Admin User</span><span class="role">Administrator</span></div></div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Edit Session</h1>
+            <p>Update the details for <strong style="color:var(--text-main);">Moon Discovery</strong>.</p>
+          </div>
+          <div class="page-header-actions">
+            <a class="btn btn-secondary btn-sm" href="sessions.html">← Back to Sessions</a>
+          </div>
+        </div>
+
+        <form class="form-card" action="#" method="post">
+          <div class="form-section">
+            <div class="form-section-header">
+              <h3>Basic Information</h3>
+              <p>Main details about the observation session.</p>
+            </div>
+            <div class="form-row">
+              <div class="form-field full">
+                <label for="title">Session title <span class="req">*</span></label>
+                <input type="text" id="title" name="title" value="Moon Discovery">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field full">
+                <label for="description">Description <span class="req">*</span></label>
+                <textarea id="description" name="description" rows="5">Embark on a captivating journey to our closest celestial neighbor. During this guided Moon Discovery session, our facilitators will help you observe the lunar surface in remarkable detail, from ancient craters to vast lunar maria. Perfect for families and first-time observers.</textarea>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cover-image">Cover image URL</label>
+                <input type="url" id="cover-image" name="cover_image" value="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=900&auto=format&fit=crop">
+              </div>
+              <div class="form-field">
+                <label for="image-upload">Upload image (placeholder)</label>
+                <div class="file-input-display">
+                  <span class="file-btn">Choose file</span>
+                  <span class="file-name">moon-discovery.jpg</span>
+                </div>
+                <p class="form-hint">Static placeholder. File upload will work after backend integration.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-header">
+              <h3>Schedule &amp; Capacity</h3>
+              <p>When the session takes place and how many people can attend.</p>
+            </div>
+            <div class="form-row three">
+              <div class="form-field">
+                <label for="date">Date <span class="req">*</span></label>
+                <input type="date" id="date" name="date" value="2026-04-12">
+              </div>
+              <div class="form-field">
+                <label for="time">Time <span class="req">*</span></label>
+                <input type="time" id="time" name="time" value="20:00">
+              </div>
+              <div class="form-field">
+                <label for="duration">Duration (minutes) <span class="req">*</span></label>
+                <input type="number" id="duration" name="duration" value="90" min="1">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="capacity">Capacity (places) <span class="req">*</span></label>
+                <input type="number" id="capacity" name="capacity" value="20" min="1">
+              </div>
+              <div class="form-field">
+                <label for="price">Price (MAD) <span class="req">*</span></label>
+                <input type="number" id="price" name="price" value="80" min="0" step="0.01">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-header">
+              <h3>Session Details</h3>
+              <p>Additional information to help visitors choose the right session.</p>
+            </div>
+            <div class="form-row three">
+              <div class="form-field">
+                <label for="level">Difficulty level <span class="req">*</span></label>
+                <select id="level" name="level">
+                  <option value="beginner" selected>Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="min-age">Minimum age</label>
+                <input type="number" id="min-age" name="min_age" value="8" min="0">
+              </div>
+              <div class="form-field">
+                <label for="equipment">Equipment provided</label>
+                <input type="text" id="equipment" name="equipment" value="Telescope, observation guide, seating">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="activity-type">Activity type <span class="req">*</span></label>
+                <select id="activity-type" name="activity_type">
+                  <option>Moon Observation</option>
+                  <option>Planet Observation</option>
+                  <option>Astrophotography</option>
+                  <option>Children's Workshop</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Tags</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="moon" checked><span>Moon</span></label>
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="planets"><span>Planets</span></label>
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="family" checked><span>Family</span></label>
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="kids"><span>Kids</span></label>
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="photography"><span>Photography</span></label>
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="telescope" checked><span>Telescope</span></label>
+                  <label class="checkbox-item"><input type="checkbox" name="tags" value="guided"><span>Guided</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn btn-secondary" href="sessions.html">Cancel</a>
+            <button type="submit" class="btn btn-primary">Update Session</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

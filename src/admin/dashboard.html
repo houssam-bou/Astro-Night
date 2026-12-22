@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AstroNight admin dashboard - overview of sessions, reservations, and visitors.">
+  <title>Dashboard | AstroNight Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="../index.html">
+        <span class="brand-icon">✦</span>
+        <span class="brand-name">Astro<span>Night</span></span>
+      </a>
+      <p class="sidebar-label">Main Menu</p>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="dashboard.html" class="active"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+        <a href="sessions.html"><span class="nav-icon">☾</span><span>Sessions</span></a>
+        <a href="activity-types.html"><span class="nav-icon">◇</span><span>Activity Types</span></a>
+        <a href="tags.html"><span class="nav-icon">#</span><span>Tags</span></a>
+        <a href="reservations.html"><span class="nav-icon">▣</span><span>Reservations</span></a>
+        <a href="visitors.html"><span class="nav-icon">☺</span><span>Visitors</span></a>
+      </nav>
+      <p class="sidebar-label" style="margin-top:1.25rem;">System</p>
+      <nav class="sidebar-nav" aria-label="System navigation">
+        <a href="#"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        <a href="../index.html"><span class="nav-icon">↗</span><span>View Website</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="logout" href="../index.html"><span class="nav-icon">⇥</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="topbar-breadcrumb">Admin / <span>Dashboard</span></p>
+            <h1 class="topbar-title">Dashboard Overview</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <span class="search-icon">⌕</span>
+            <input type="text" placeholder="Search..." aria-label="Search admin">
+          </div>
+          <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+            <div class="admin-profile-info">
+              <span class="name">Admin User</span>
+              <span class="role">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="page-header">
+          <div>
+            <h1>Welcome back, Admin</h1>
+            <p>Here’s what’s happening at AstroNight today.</p>
+          </div>
+          <div class="page-header-actions">
+            <a class="btn btn-primary btn-sm" href="add-session.html">+ Add Session</a>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Statistics">
+          <article class="stat-card">
+            <div>
+              <span class="stat-card-label">Total Sessions</span>
+              <span class="stat-card-value">24</span>
+              <span class="stat-card-change">+3 this month</span>
+            </div>
+            <div class="stat-card-icon stat-icon-blue">☾</div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <span class="stat-card-label">Upcoming Sessions</span>
+              <span class="stat-card-value">8</span>
+              <span class="stat-card-change">Next: Apr 12</span>
+            </div>
+            <div class="stat-card-icon stat-icon-cyan">◷</div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <span class="stat-card-label">Total Reservations</span>
+              <span class="stat-card-value">156</span>
+              <span class="stat-card-change">+12 this week</span>
+            </div>
+            <div class="stat-card-icon stat-icon-purple">▣</div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <span class="stat-card-label">Registered Visitors</span>
+              <span class="stat-card-value">342</span>
+              <span class="stat-card-change">+28 this month</span>
+            </div>
+            <div class="stat-card-icon stat-icon-green">☺</div>
+          </article>
+        </section>
+
+        <div class="admin-grid-2">
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent Reservations</h2>
+                <p>Latest booking activity</p>
+              </div>
+              <a class="panel-link" href="reservations.html">View all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Visitor</th>
+                    <th>Session</th>
+                    <th>Places</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#RS-1042</td>
+                    <td>
+                      <div class="table-user">
+                        <div class="table-avatar">SA</div>
+                        <div class="table-user-info"><span class="name">Sara Amrani</span><span class="sub">sara@email.com</span></div>
+                      </div>
+                    </td>
+                    <td>Moon Discovery</td>
+                    <td>2</td>
+                    <td><span class="status-pill status-confirmed"><span class="dot"></span>Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td>#RS-1041</td>
+                    <td>
+                      <div class="table-user">
+                        <div class="table-avatar">YM</div>
+                        <div class="table-user-info"><span class="name">Yassine Mansouri</span><span class="sub">yassine@email.com</span></div>
+                      </div>
+                    </td>
+                    <td>Jupiter and Saturn Night</td>
+                    <td>4</td>
+                    <td><span class="status-pill status-confirmed"><span class="dot"></span>Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td>#RS-1040</td>
+                    <td>
+                      <div class="table-user">
+                        <div class="table-avatar">LE</div>
+                        <div class="table-user-info"><span class="name">Lina El Fassi</span><span class="sub">lina@email.com</span></div>
+                      </div>
+                    </td>
+                    <td>Introduction to Astrophotography</td>
+                    <td>1</td>
+                    <td><span class="status-pill status-pending"><span class="dot"></span>Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>#RS-1039</td>
+                    <td>
+                      <div class="table-user">
+                        <div class="table-avatar">HB</div>
+                        <div class="table-user-info"><span class="name">Hamza Berrada</span><span class="sub">hamza@email.com</span></div>
+                      </div>
+                    </td>
+                    <td>Little Astronomers Workshop</td>
+                    <td>3</td>
+                    <td><span class="status-pill status-canceled"><span class="dot"></span>Canceled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Reservation Statistics</h2>
+                <p>Monthly bookings (sample)</p>
+              </div>
+            </div>
+            <div class="chart-placeholder">
+              <div class="chart-bars">
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar" style="height: 35%;"></div>
+                  <span class="chart-bar-label">Jan</span>
+                </div>
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar" style="height: 50%;"></div>
+                  <span class="chart-bar-label">Feb</span>
+                </div>
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar" style="height: 42%;"></div>
+                  <span class="chart-bar-label">Mar</span>
+                </div>
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar" style="height: 72%;"></div>
+                  <span class="chart-bar-label">Apr</span>
+                </div>
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar alt" style="height: 58%;"></div>
+                  <span class="chart-bar-label">May</span>
+                </div>
+                <div class="chart-bar-wrap">
+                  <div class="chart-bar alt" style="height: 80%;"></div>
+                  <span class="chart-bar-label">Jun</span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot"></span>Confirmed</span>
+                <span class="legend-item"><span class="legend-dot cyan"></span>Projected</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="admin-grid-2">
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Upcoming Sessions</h2>
+                <p>Next scheduled observation nights</p>
+              </div>
+              <a class="panel-link" href="sessions.html">Manage sessions</a>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Session</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="table-session">
+                        <img class="table-thumb" src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=200&auto=format&fit=crop" alt="Moon Discovery">
+                        <div><span class="table-session-title">Moon Discovery</span><span class="table-session-sub">80 MAD</span></div>
+                      </div>
+                    </td>
+                    <td>Apr 12, 2026</td>
+                    <td>Moon Observation</td>
+                    <td>6 / 20</td>
+                    <td><span class="status-pill status-upcoming"><span class="dot"></span>Upcoming</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="table-session">
+                        <img class="table-thumb" src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?q=80&w=200&auto=format&fit=crop" alt="Jupiter and Saturn Night">
+                        <div><span class="table-session-title">Jupiter and Saturn Night</span><span class="table-session-sub">120 MAD</span></div>
+                      </div>
+                    </td>
+                    <td>Apr 18, 2026</td>
+                    <td>Planet Observation</td>
+                    <td>15 / 20</td>
+                    <td><span class="status-pill status-almost"><span class="dot"></span>Almost Full</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="table-session">
+                        <img class="table-thumb" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=200&auto=format&fit=crop" alt="Astrophotography session">
+                        <div><span class="table-session-title">Introduction to Astrophotography</span><span class="table-session-sub">180 MAD</span></div>
+                      </div>
+                    </td>
+                    <td>Apr 25, 2026</td>
+                    <td>Astrophotography</td>
+                    <td>6 / 15</td>
+                    <td><span class="status-pill status-upcoming"><span class="dot"></span>Upcoming</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Quick Actions</h2>
+                <p>Common management tasks</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="quick-actions">
+                <a class="quick-action-btn" href="add-session.html">
+                  <span class="quick-action-icon">+</span>
+                  <span>Create a new session</span>
+                </a>
+                <a class="quick-action-btn" href="activity-types.html">
+                  <span class="quick-action-icon">◇</span>
+                  <span>Manage activity types</span>
+                </a>
+                <a class="quick-action-btn" href="tags.html">
+                  <span class="quick-action-icon">#</span>
+                  <span>Manage tags</span>
+                </a>
+                <a class="quick-action-btn" href="reservations.html">
+                  <span class="quick-action-icon">▣</span>
+                  <span>Review reservations</span>
+                </a>
+                <a class="quick-action-btn" href="visitors.html">
+                  <span class="quick-action-icon">☺</span>
+                  <span>View visitors</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

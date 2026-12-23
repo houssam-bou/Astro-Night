@@ -1,3 +1,19 @@
+<?php
+session_start();
+require __DIR__ . '/../config/database.php';
+
+$stmt = $pdo->query('SELECT * FROM seances ORDER BY date_seance ASC');
+$seances = $stmt->fetchAll();
+
+// Message flash (confirmation après ajout, modification, suppression)
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
+
+?>
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,16 +24,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/admin.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="/../assets/css/style.css">
+  <link rel="stylesheet" href="/../assets/css/admin.css">
+  <link rel="stylesheet" href="/../assets/css/responsive.css">
 </head>
 <body>
   <!-- Header -->
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Primary navigation">
-        <a class="logo" href="index.html" aria-label="AstroNight home">
+        <a class="logo" href="index.php" aria-label="AstroNight home">
           <span class="logo-icon" aria-hidden="true">✦</span>
           <span class="logo-text">Astro<span>Night</span></span>
         </a>
@@ -30,14 +46,14 @@
         </label>
 
         <ul class="nav-links">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="program.html">Observation Program</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.php" class="active">Home</a></li>
+          <li><a href="program.php">Observation Program</a></li>
+          <li><a href="about.php">About Us</a></li>
+          <li><a href="contact.php">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
-          <a class="btn btn-primary btn-sm" href="reservation.html">Reservation</a>
+          <a class="btn btn-primary btn-sm" href="reservation.php">Reservation</a>
         </div>
       </nav>
     </div>
@@ -62,8 +78,8 @@
           Join AstroNight for unforgettable stargazing sessions, guided planet observations, and hands-on astronomy workshops. Discover the beauty of the cosmos with expert facilitators and professional equipment.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="program.html">Discover the Program</a>
-          <a class="btn btn-secondary" href="reservation.html">Book Your Experience</a>
+          <a class="btn btn-primary" href="program.php">Discover the Program</a>
+          <a class="btn btn-secondary" href="reservation.php">Book Your Experience</a>
         </div>
         <div class="hero-stats">
           <div class="stat-item">
@@ -104,7 +120,7 @@
             <div class="card-meta-top">
               <span class="card-type">Moon Observation</span>
             </div>
-            <h3 class="card-title"><a href="session-details.html">Moon Discovery</a></h3>
+            <h3 class="card-title"><a href="session-details.php">Moon Discovery</a></h3>
             <div class="card-info">
               <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>April 12, 2026 &bull; 8:00 PM</span></div>
               <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>90 minutes</span></div>
@@ -117,7 +133,7 @@
             </div>
             <div class="card-footer">
               <p class="spots"><strong>14</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.html">View Details</a>
+              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
             </div>
           </div>
         </article>
@@ -133,7 +149,7 @@
             <div class="card-meta-top">
               <span class="card-type">Planet Observation</span>
             </div>
-            <h3 class="card-title"><a href="session-details.html">Jupiter and Saturn Night</a></h3>
+            <h3 class="card-title"><a href="session-details.php">Jupiter and Saturn Night</a></h3>
             <div class="card-info">
               <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>April 18, 2026 &bull; 9:30 PM</span></div>
               <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>120 minutes</span></div>
@@ -146,7 +162,7 @@
             </div>
             <div class="card-footer">
               <p class="spots low"><strong>5</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.html">View Details</a>
+              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
             </div>
           </div>
         </article>
@@ -162,7 +178,7 @@
             <div class="card-meta-top">
               <span class="card-type">Astrophotography</span>
             </div>
-            <h3 class="card-title"><a href="session-details.html">Introduction to Astrophotography</a></h3>
+            <h3 class="card-title"><a href="session-details.php">Introduction to Astrophotography</a></h3>
             <div class="card-info">
               <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>April 25, 2026 &bull; 7:30 PM</span></div>
               <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>180 minutes</span></div>
@@ -175,7 +191,7 @@
             </div>
             <div class="card-footer">
               <p class="spots"><strong>9</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.html">View Details</a>
+              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
             </div>
           </div>
         </article>
@@ -191,7 +207,7 @@
             <div class="card-meta-top">
               <span class="card-type">Children's Workshop</span>
             </div>
-            <h3 class="card-title"><a href="session-details.html">Little Astronomers Workshop</a></h3>
+            <h3 class="card-title"><a href="session-details.php">Little Astronomers Workshop</a></h3>
             <div class="card-info">
               <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>May 2, 2026 &bull; 5:00 PM</span></div>
               <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>60 minutes</span></div>
@@ -204,14 +220,14 @@
             </div>
             <div class="card-footer">
               <p class="spots"><strong>18</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.html">View Details</a>
+              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
             </div>
           </div>
         </article>
       </div>
 
       <div style="text-align: center; margin-top: 2.75rem;">
-        <a class="btn btn-primary" href="program.html">View All Sessions</a>
+        <a class="btn btn-primary" href="program.php">View All Sessions</a>
       </div>
     </div>
   </section>
@@ -226,7 +242,7 @@
       </div>
 
       <div class="categories-grid">
-        <a class="category-card" href="program.html">
+        <a class="category-card" href="program.php">
           <img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?q=80&w=900&auto=format&fit=crop" alt="The moon glowing in a dark sky">
           <div class="category-overlay"></div>
           <div class="category-content">
@@ -237,7 +253,7 @@
           </div>
         </a>
 
-        <a class="category-card" href="program.html">
+        <a class="category-card" href="program.php">
           <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=900&auto=format&fit=crop" alt="Planet Jupiter seen from space">
           <div class="category-overlay"></div>
           <div class="category-content">
@@ -248,7 +264,7 @@
           </div>
         </a>
 
-        <a class="category-card" href="program.html">
+        <a class="category-card" href="program.php">
           <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=900&auto=format&fit=crop" alt="Milky Way over a mountain landscape">
           <div class="category-overlay"></div>
           <div class="category-content">
@@ -259,7 +275,7 @@
           </div>
         </a>
 
-        <a class="category-card" href="program.html">
+        <a class="category-card" href="program.php">
           <img src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?q=80&w=900&auto=format&fit=crop" alt="A magical starry night landscape">
           <div class="category-overlay"></div>
           <div class="category-content">
@@ -323,17 +339,56 @@
           <h2>Book Your Night Under the Stars</h2>
           <p>Reserve your place for an upcoming observation session and let the universe surprise you.</p>
         </div>
-        <a class="btn btn-primary" href="reservation.html">Reserve Your Spot</a>
+        <a class="btn btn-primary" href="reservation.php">Reserve Your Spot</a>
       </div>
     </div>
   </section>
+    <h1>Séances</h1>
+
+    <?php if ($flash): ?>
+        <p class="message"><?= htmlspecialchars($flash) ?></p>
+    <?php endif; ?>
+
+    <a href="create.php">+ Ajouter une séance</a>
+
+    <?php if (empty($seances)): ?>
+        <p>Aucune séance pour le moment.</p>
+    <?php else: ?>
+        <table>
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Date</th>
+                    <th>Capacité</th>
+                    <th>Prix</th>
+                    <th>Niveau</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($seances as $s): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($s['titre']) ?></td>
+                        <td><?= htmlspecialchars($s['date_seance']) ?></td>
+                        <td><?= (int) $s['capacite'] ?></td>
+                        <td><?= number_format($s['prix'], 2) ?> DH</td>
+                        <td><?= htmlspecialchars($s['niveau']) ?></td>
+                        <td>
+                            <a href="edit.php?id=<?= (int) $s['id'] ?>">Modifier</a>
+                            <!-- Le bouton supprimer sera ajouté à l'étape 6 -->
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="logo" href="index.html">
+          <a class="logo" href="index.php">
             <span class="logo-icon" aria-hidden="true">✦</span>
             <span class="logo-text">Astro<span>Night</span></span>
           </a>
@@ -349,22 +404,22 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="program.html">Observation Program</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="reservation.html">Reservation</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="program.php">Observation Program</a></li>
+            <li><a href="about.php">About Us</a></li>
+            <li><a href="contact.php">Contact</a></li>
+            <li><a href="reservation.php">Reservation</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Activities</h4>
           <ul class="footer-links">
-            <li><a href="program.html">Moon Discovery</a></li>
-            <li><a href="program.html">Planet Observation</a></li>
-            <li><a href="program.html">Astrophotography</a></li>
-            <li><a href="program.html">Children's Workshops</a></li>
-            <li><a href="admin/dashboard.html">Admin Area</a></li>
+            <li><a href="program.php">Moon Discovery</a></li>
+            <li><a href="program.php">Planet Observation</a></li>
+            <li><a href="program.php">Astrophotography</a></li>
+            <li><a href="program.php">Children's Workshops</a></li>
+            <li><a href="admin/dashboard.php">Admin Area</a></li>
           </ul>
         </div>
 

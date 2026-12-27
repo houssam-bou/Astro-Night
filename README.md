@@ -45,6 +45,10 @@ astronight/
 └── README.md
 ```
 
+## Diagrame
+
+   [Astro Diagrame](/astro-diagrame/diagrame-astro.png)
+
 ## Pages
 
 ### Front office (visitor)

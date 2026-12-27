@@ -20,13 +20,15 @@ unset($_SESSION['flash']);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AstroNight - Discover astronomical observation sessions, planet nights, astrophotography workshops, and family-friendly astronomy experiences.">
+  <meta name="description"
+    content="AstroNight - Discover astronomical observation sessions, planet nights, astrophotography workshops, and family-friendly astronomy experiences.">
   <title>AstroNight | Explore the Universe, One Night at a Time</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/../assets/css/style.css">
   <link rel="stylesheet" href="/../assets/css/admin.css">
+  <link rel="stylesheet" href="/../assets/css/seances.css">
   <link rel="stylesheet" href="/../assets/css/responsive.css">
 </head>
 
@@ -64,7 +66,8 @@ unset($_SESSION['flash']);
   <!-- Hero -->
   <section class="hero" aria-label="Introduction">
     <div class="hero-bg">
-      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1920&auto=format&fit=crop" alt="Starry night sky over mountains">
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1920&auto=format&fit=crop"
+        alt="Starry night sky over mountains">
     </div>
     <div class="hero-overlay"></div>
     <div class="hero-stars" aria-hidden="true"></div>
@@ -74,10 +77,12 @@ unset($_SESSION['flash']);
 
     <div class="container">
       <div class="hero-content">
-        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Morocco's Premier Astronomical Observatory</p>
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Morocco's Premier Astronomical Observatory
+        </p>
         <h1>Explore the Universe, <span class="highlight">One Night at a Time.</span></h1>
         <p class="hero-description">
-          Join AstroNight for unforgettable stargazing sessions, guided planet observations, and hands-on astronomy workshops. Discover the beauty of the cosmos with expert facilitators and professional equipment.
+          Join AstroNight for unforgettable stargazing sessions, guided planet observations, and hands-on astronomy
+          workshops. Discover the beauty of the cosmos with expert facilitators and professional equipment.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="program.php">Discover the Program</a>
@@ -107,77 +112,96 @@ unset($_SESSION['flash']);
       <div class="section-header">
         <p class="section-kicker">Observation Program</p>
         <h2 class="section-title">Upcoming Observation Nights</h2>
-        <p class="section-subtitle">Choose your next cosmic adventure. From lunar discoveries to deep-sky photography, there is a night for every curious mind.</p>
+        <p class="section-subtitle">Choose your next cosmic adventure. From lunar discoveries to deep-sky photography,
+          there is a night for every curious mind.</p>
+      </div>
+
+      <?php if ($flash): ?>
+        <div class="flash-message" role="status" aria-live="polite">
+          <span class="flash-icon" aria-hidden="true">&#10003;</span>
+          <p><?= htmlspecialchars($flash) ?></p>
+        </div>
+      <?php endif; ?>
+
+      <div class="sessions-toolbar">
+        <div class="sessions-toolbar-left">
+          <p class="sessions-count"><strong><?= count($seances) ?></strong> séance(s) disponible(s)</p>
+        </div>
+        <div class="sessions-toolbar-actions">
+          <a class="btn btn-primary btn-sm" href="create.php">+ Ajouter une séance</a>
+        </div>
       </div>
 
       <div class="sessions-grid">
-        <!-- Cards -->
+        <?php if (empty($seances)): ?>
+          <div class="empty-state">
+            <div class="empty-state-icon" aria-hidden="true">🔭</div>
+            <h3>Aucune séance pour le moment</h3>
+            <p>Créez votre première séance pour l'afficher dans le programme.</p>
+            <a class="btn btn-primary btn-sm" href="create.php">Créer une séance</a>
+          </div>
+        <?php endif; ?>
 
         <?php foreach ($seances as $s): ?>
-
+          <?php
+            $images = array(
+              "https://plus.unsplash.com/premium_photo-1683121052285-0a62b61bbdcf?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+              "https://images.unsplash.com/photo-1643330683233-ff2ac89b002c?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+              "https://images.unsplash.com/photo-1501862700950-18382cd41497?q=80&w=819&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+              "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?q=80&w=759&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+              "https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+              "https://images.unsplash.com/photo-1765754431926-964ed45a41e9?q=80&w=1162&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+              "https://images.unsplash.com/photo-1677357623576-7c8aab08da22?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            );
+            shuffle($images);
+          ?>
 
           <article class="session-card">
             <div class="card-image">
-              <?php $images = array("https://plus.unsplash.com/premium_photo-1683121052285-0a62b61bbdcf?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1643330683233-ff2ac89b002c?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1501862700950-18382cd41497?q=80&w=819&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1484589065579-248aad0d8b13?q=80&w=759&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1765754431926-964ed45a41e9?q=80&w=1162&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1677357623576-7c8aab08da22?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") ?? [];
-          shuffle($images);
-          ?>
-           
-              <img src = <?= $images[0]?> alt="Close-up view of the moon in the night sky">
-        
+              <img src="<?= htmlspecialchars($images[0]) ?>" alt="Illustration de la séance astronomique">
               <span class="badge badge-beginner card-badge"><?= htmlspecialchars($s['niveau']) ?></span>
-              <div class="card-price"><?= number_format($s['prix'], 2) ?><span>MAD</span></div>
+              <div class="card-price"><?= number_format((float) $s['prix'], 2) ?><span> MAD</span></div>
             </div>
             <div class="card-body">
               <div class="card-meta-top">
-                <span class="card-type">Moon Observation</span>
+                <span class="card-type">Observation Session</span>
               </div>
               <h3 class="card-title"><a href="session-details.php"><?= htmlspecialchars($s['titre']) ?></a></h3>
               <div class="card-info">
-                <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span><?= htmlspecialchars($s['date_seance']) ?></span></div>
-                <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span><?= number_format($s['prix'], 2) ?> MAD</span></div>
-                <div class="card-info-item"><span class="icon" aria-hidden="true">👥</span><span>Min. age: 8 years</span></div>
+                <div class="card-info-item">
+                  <span class="icon" aria-hidden="true">📅</span>
+                  <span><?= htmlspecialchars($s['date_seance']) ?></span>
+                </div>
+                <div class="card-info-item">
+                  <span class="icon" aria-hidden="true">💰</span>
+                  <span><?= number_format((float) $s['prix'], 2) ?> MAD</span>
+                </div>
+                <div class="card-info-item">
+                  <span class="icon" aria-hidden="true">👥</span>
+                  <span>Capacité : <?= (int) $s['capacite'] ?> places</span>
+                </div>
               </div>
               <div class="card-tags">
-                <span class="tag">Moon</span>
-                <span class="tag">Family</span>
-                <span class="tag">Telescope</span>
+                <?php if (!empty($s['categorie'])): ?>
+                  <span class="tag"><?= htmlspecialchars($s['categorie']) ?></span>
+                <?php endif; ?>
               </div>
               <div class="card-footer">
-                <p class="spots"><strong><?= (int) $s['capacite'] ?></strong> places left</p>
-                <a class="btn btn-outline btn-sm" href="edit.php?id=<?= (int) $s['id'] ?>">Modifier</a>
-                <!-- Le bouton supprimer sera ajouté à l'étape 6 -->
-                <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
+                <p class="spots"><strong><?= (int) $s['capacite'] ?></strong> places</p>
+                <div class="card-actions">
+                  <a class="btn btn-outline btn-sm" href="edit.php?id=<?= (int) $s['id'] ?>">Modifier</a>
+                  <a class="btn btn-secondary btn-sm" href="session-details.php">Détails</a>
+                  <form method="POST" action="delete.php" onsubmit="return confirm('Supprimer cette séance ?');">
+                    <input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
+                    <button type="submit" class="btn-danger-soft">Supprimer</button>
+                  </form>
+                </div>
               </div>
             </div>
           </article>
         <?php endforeach; ?>
-        <?php if ($flash): ?>
-    <p class="message"><?= htmlspecialchars($flash) ?></p>
-  <?php endif; ?>
-
-  <a href="create.php">+ Ajouter une séance</a>
-
-  <?php if (empty($seances)): ?>
-    <p>Aucune séance pour le moment.</p>
-  <?php else: ?>
-    <table>
-      <thead>
-        <tr>
-          <th>Titre</th>
-          <th>Date</th>
-          <th>Capacité</th>
-          <th>Prix</th>
-          <th>Niveau</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-
-    </table>
-  <?php endif; ?>
-
-
-
       </div>
+    </div>
   </section>
   <div style="text-align: center; margin-top: 2.75rem;">
     <a class="btn btn-primary" href="program.php">View All Sessions</a>
@@ -190,12 +214,14 @@ unset($_SESSION['flash']);
       <div class="section-header">
         <p class="section-kicker">Our Activities</p>
         <h2 class="section-title">Find the Experience Made for You</h2>
-        <p class="section-subtitle">Whether you are a curious beginner or a passionate sky watcher, AstroNight offers a variety of celestial experiences.</p>
+        <p class="section-subtitle">Whether you are a curious beginner or a passionate sky watcher, AstroNight offers a
+          variety of celestial experiences.</p>
       </div>
 
       <div class="categories-grid">
         <a class="category-card" href="program.php">
-          <img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?q=80&w=900&auto=format&fit=crop" alt="The moon glowing in a dark sky">
+          <img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?q=80&w=900&auto=format&fit=crop"
+            alt="The moon glowing in a dark sky">
           <div class="category-overlay"></div>
           <div class="category-content">
             <div class="category-icon" aria-hidden="true">☾</div>
@@ -206,7 +232,8 @@ unset($_SESSION['flash']);
         </a>
 
         <a class="category-card" href="program.php">
-          <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=900&auto=format&fit=crop" alt="Planet Jupiter seen from space">
+          <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=900&auto=format&fit=crop"
+            alt="Planet Jupiter seen from space">
           <div class="category-overlay"></div>
           <div class="category-content">
             <div class="category-icon" aria-hidden="true">🪐</div>
@@ -217,7 +244,8 @@ unset($_SESSION['flash']);
         </a>
 
         <a class="category-card" href="program.php">
-          <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=900&auto=format&fit=crop" alt="Milky Way over a mountain landscape">
+          <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=900&auto=format&fit=crop"
+            alt="Milky Way over a mountain landscape">
           <div class="category-overlay"></div>
           <div class="category-content">
             <div class="category-icon" aria-hidden="true">📷</div>
@@ -228,7 +256,8 @@ unset($_SESSION['flash']);
         </a>
 
         <a class="category-card" href="program.php">
-          <img src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?q=80&w=900&auto=format&fit=crop" alt="A magical starry night landscape">
+          <img src="https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?q=80&w=900&auto=format&fit=crop"
+            alt="A magical starry night landscape">
           <div class="category-overlay"></div>
           <div class="category-content">
             <div class="category-icon" aria-hidden="true">✦</div>
@@ -247,32 +276,37 @@ unset($_SESSION['flash']);
       <div class="section-header">
         <p class="section-kicker">Why AstroNight</p>
         <h2 class="section-title">A Stellar Experience Awaits</h2>
-        <p class="section-subtitle">We combine passion, expertise, and quality equipment to make every night under the stars unforgettable.</p>
+        <p class="section-subtitle">We combine passion, expertise, and quality equipment to make every night under the
+          stars unforgettable.</p>
       </div>
 
       <div class="features-grid">
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">🔭</div>
           <h3>Professional Equipment</h3>
-          <p>Observe the cosmos with high-quality telescopes and optical instruments maintained by our team for the clearest views.</p>
+          <p>Observe the cosmos with high-quality telescopes and optical instruments maintained by our team for the
+            clearest views.</p>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">🌟</div>
           <h3>Experienced Facilitators</h3>
-          <p>Our passionate astronomy guides share knowledge in a friendly and accessible way, making every session engaging.</p>
+          <p>Our passionate astronomy guides share knowledge in a friendly and accessible way, making every session
+            engaging.</p>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">👨‍👩‍👧‍👦</div>
           <h3>Activities for All Ages</h3>
-          <p>From children's workshops to advanced astrophotography nights, we offer experiences tailored to every level and age.</p>
+          <p>From children's workshops to advanced astrophotography nights, we offer experiences tailored to every level
+            and age.</p>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">✨</div>
           <h3>Unique Experiences</h3>
-          <p>Create lasting memories under the stars with carefully curated sessions in a warm, inspiring observatory atmosphere.</p>
+          <p>Create lasting memories under the stars with carefully curated sessions in a warm, inspiring observatory
+            atmosphere.</p>
         </article>
       </div>
     </div>
@@ -281,7 +315,8 @@ unset($_SESSION['flash']);
   <!-- CTA Banner -->
   <section class="cta-banner">
     <div class="cta-banner-bg">
-      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop" alt="Starry night sky above snowy mountains">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop"
+        alt="Starry night sky above snowy mountains">
     </div>
     <div class="cta-banner-overlay"></div>
     <div class="container">
@@ -296,7 +331,7 @@ unset($_SESSION['flash']);
     </div>
   </section>
 
-  
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
@@ -306,7 +341,8 @@ unset($_SESSION['flash']);
             <span class="logo-icon" aria-hidden="true">✦</span>
             <span class="logo-text">Astro<span>Night</span></span>
           </a>
-          <p>An astronomical observatory association dedicated to sharing the wonder of the night sky through guided observations, workshops, and unforgettable cosmic experiences.</p>
+          <p>An astronomical observatory association dedicated to sharing the wonder of the night sky through guided
+            observations, workshops, and unforgettable cosmic experiences.</p>
           <div class="social-links">
             <a class="social-link" href="#" aria-label="Facebook">f</a>
             <a class="social-link" href="#" aria-label="Instagram">ig</a>

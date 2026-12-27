@@ -16,6 +16,7 @@ unset($_SESSION['flash']);
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,6 +29,7 @@ unset($_SESSION['flash']);
   <link rel="stylesheet" href="/../assets/css/admin.css">
   <link rel="stylesheet" href="/../assets/css/responsive.css">
 </head>
+
 <body>
   <!-- Header -->
   <header class="site-header">
@@ -109,129 +111,79 @@ unset($_SESSION['flash']);
       </div>
 
       <div class="sessions-grid">
-        <!-- Card 1 -->
-        <article class="session-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=900&auto=format&fit=crop" alt="Close-up view of the moon in the night sky">
-            <span class="badge badge-beginner card-badge">Beginner</span>
-            <div class="card-price">80 <span>MAD</span></div>
-          </div>
-          <div class="card-body">
-            <div class="card-meta-top">
-              <span class="card-type">Moon Observation</span>
-            </div>
-            <h3 class="card-title"><a href="session-details.php">Moon Discovery</a></h3>
-            <div class="card-info">
-              <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>April 12, 2026 &bull; 8:00 PM</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>90 minutes</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">👥</span><span>Min. age: 8 years</span></div>
-            </div>
-            <div class="card-tags">
-              <span class="tag">Moon</span>
-              <span class="tag">Family</span>
-              <span class="tag">Telescope</span>
-            </div>
-            <div class="card-footer">
-              <p class="spots"><strong>14</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
-            </div>
-          </div>
-        </article>
+        <!-- Cards -->
 
-        <!-- Card 2 -->
-        <article class="session-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?q=80&w=900&auto=format&fit=crop" alt="Planet Saturn with rings in space">
-            <span class="badge badge-intermediate card-badge">Intermediate</span>
-            <div class="card-price">120 <span>MAD</span></div>
-          </div>
-          <div class="card-body">
-            <div class="card-meta-top">
-              <span class="card-type">Planet Observation</span>
-            </div>
-            <h3 class="card-title"><a href="session-details.php">Jupiter and Saturn Night</a></h3>
-            <div class="card-info">
-              <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>April 18, 2026 &bull; 9:30 PM</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>120 minutes</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">👥</span><span>Min. age: 12 years</span></div>
-            </div>
-            <div class="card-tags">
-              <span class="tag">Planets</span>
-              <span class="tag">Deep Sky</span>
-              <span class="tag">Guided</span>
-            </div>
-            <div class="card-footer">
-              <p class="spots low"><strong>5</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
-            </div>
-          </div>
-        </article>
+        <?php foreach ($seances as $s): ?>
 
-        <!-- Card 3 -->
-        <article class="session-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=900&auto=format&fit=crop" alt="Milky Way galaxy over a dark landscape">
-            <span class="badge badge-advanced card-badge">Advanced</span>
-            <div class="card-price">180 <span>MAD</span></div>
-          </div>
-          <div class="card-body">
-            <div class="card-meta-top">
-              <span class="card-type">Astrophotography</span>
-            </div>
-            <h3 class="card-title"><a href="session-details.php">Introduction to Astrophotography</a></h3>
-            <div class="card-info">
-              <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>April 25, 2026 &bull; 7:30 PM</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>180 minutes</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">👥</span><span>Min. age: 16 years</span></div>
-            </div>
-            <div class="card-tags">
-              <span class="tag">Photography</span>
-              <span class="tag">Night Sky</span>
-              <span class="tag">Workshop</span>
-            </div>
-            <div class="card-footer">
-              <p class="spots"><strong>9</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
-            </div>
-          </div>
-        </article>
 
-        <!-- Card 4 -->
-        <article class="session-card">
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?q=80&w=900&auto=format&fit=crop" alt="Starry sky inspiring wonder and curiosity">
-            <span class="badge badge-beginner card-badge">Beginner</span>
-            <div class="card-price">60 <span>MAD</span></div>
-          </div>
-          <div class="card-body">
-            <div class="card-meta-top">
-              <span class="card-type">Children's Workshop</span>
+          <article class="session-card">
+            <div class="card-image">
+              <?php $images = array("https://plus.unsplash.com/premium_photo-1683121052285-0a62b61bbdcf?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1643330683233-ff2ac89b002c?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1501862700950-18382cd41497?q=80&w=819&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1484589065579-248aad0d8b13?q=80&w=759&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D","https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1765754431926-964ed45a41e9?q=80&w=1162&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "https://images.unsplash.com/photo-1677357623576-7c8aab08da22?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") ?? [];
+          shuffle($images);
+          ?>
+           
+              <img src = <?= $images[0]?> alt="Close-up view of the moon in the night sky">
+        
+              <span class="badge badge-beginner card-badge"><?= htmlspecialchars($s['niveau']) ?></span>
+              <div class="card-price"><?= number_format($s['prix'], 2) ?><span>MAD</span></div>
             </div>
-            <h3 class="card-title"><a href="session-details.php">Little Astronomers Workshop</a></h3>
-            <div class="card-info">
-              <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span>May 2, 2026 &bull; 5:00 PM</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span>60 minutes</span></div>
-              <div class="card-info-item"><span class="icon" aria-hidden="true">👥</span><span>Min. age: 6 years</span></div>
+            <div class="card-body">
+              <div class="card-meta-top">
+                <span class="card-type">Moon Observation</span>
+              </div>
+              <h3 class="card-title"><a href="session-details.php"><?= htmlspecialchars($s['titre']) ?></a></h3>
+              <div class="card-info">
+                <div class="card-info-item"><span class="icon" aria-hidden="true">📅</span><span><?= htmlspecialchars($s['date_seance']) ?></span></div>
+                <div class="card-info-item"><span class="icon" aria-hidden="true">⏱</span><span><?= number_format($s['prix'], 2) ?> MAD</span></div>
+                <div class="card-info-item"><span class="icon" aria-hidden="true">👥</span><span>Min. age: 8 years</span></div>
+              </div>
+              <div class="card-tags">
+                <span class="tag">Moon</span>
+                <span class="tag">Family</span>
+                <span class="tag">Telescope</span>
+              </div>
+              <div class="card-footer">
+                <p class="spots"><strong><?= (int) $s['capacite'] ?></strong> places left</p>
+                <a class="btn btn-outline btn-sm" href="edit.php?id=<?= (int) $s['id'] ?>">Modifier</a>
+                <!-- Le bouton supprimer sera ajouté à l'étape 6 -->
+                <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
+              </div>
             </div>
-            <div class="card-tags">
-              <span class="tag">Kids</span>
-              <span class="tag">Educational</span>
-              <span class="tag">Fun</span>
-            </div>
-            <div class="card-footer">
-              <p class="spots"><strong>18</strong> places left</p>
-              <a class="btn btn-outline btn-sm" href="session-details.php">View Details</a>
-            </div>
-          </div>
-        </article>
+          </article>
+        <?php endforeach; ?>
+        <?php if ($flash): ?>
+    <p class="message"><?= htmlspecialchars($flash) ?></p>
+  <?php endif; ?>
+
+  <a href="create.php">+ Ajouter une séance</a>
+
+  <?php if (empty($seances)): ?>
+    <p>Aucune séance pour le moment.</p>
+  <?php else: ?>
+    <table>
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Date</th>
+          <th>Capacité</th>
+          <th>Prix</th>
+          <th>Niveau</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+    </table>
+  <?php endif; ?>
+
+
+
       </div>
-
-      <div style="text-align: center; margin-top: 2.75rem;">
-        <a class="btn btn-primary" href="program.php">View All Sessions</a>
-      </div>
-    </div>
   </section>
-
+  <div style="text-align: center; margin-top: 2.75rem;">
+    <a class="btn btn-primary" href="program.php">View All Sessions</a>
+  </div>
+  <br>
+  <br>
   <!-- Activity Categories -->
   <section class="section section-alt" id="categories">
     <div class="container">
@@ -343,46 +295,8 @@ unset($_SESSION['flash']);
       </div>
     </div>
   </section>
-    <h1>Séances</h1>
 
-    <?php if ($flash): ?>
-        <p class="message"><?= htmlspecialchars($flash) ?></p>
-    <?php endif; ?>
-
-    <a href="create.php">+ Ajouter une séance</a>
-
-    <?php if (empty($seances)): ?>
-        <p>Aucune séance pour le moment.</p>
-    <?php else: ?>
-        <table>
-            <thead>
-                <tr>
-                    <th>Titre</th>
-                    <th>Date</th>
-                    <th>Capacité</th>
-                    <th>Prix</th>
-                    <th>Niveau</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($seances as $s): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($s['titre']) ?></td>
-                        <td><?= htmlspecialchars($s['date_seance']) ?></td>
-                        <td><?= (int) $s['capacite'] ?></td>
-                        <td><?= number_format($s['prix'], 2) ?> DH</td>
-                        <td><?= htmlspecialchars($s['niveau']) ?></td>
-                        <td>
-                            <a href="edit.php?id=<?= (int) $s['id'] ?>">Modifier</a>
-                            <!-- Le bouton supprimer sera ajouté à l'étape 6 -->
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php endif; ?>
-
+  
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
@@ -452,4 +366,5 @@ unset($_SESSION['flash']);
     </div>
   </footer>
 </body>
+
 </html>
